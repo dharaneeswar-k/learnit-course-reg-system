@@ -1,0 +1,591 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Register - LEARNIT Course Registration</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+            :root {
+                --primary: #4e73df;
+                --secondary: #6f42c1;
+                --success: #1cc88a;
+                --info: #36b9cc;
+                --warning: #f6c23e;
+                --danger: #e74a3b;
+                --light: #f8f9fc;
+                --dark: #5a5c69;
+            }
+            
+            body {
+                font-family: 'Nunito', sans-serif;
+                background-color: #f8f9fc;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .navbar-brand {
+                font-weight: 800;
+                font-size: 1.8rem;
+            }
+            
+            .registration-header {
+                background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+                color: white;
+                padding: 3rem 0;
+                margin-bottom: 2rem;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .card {
+                border: none;
+                border-radius: 15px;
+                box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+                margin-bottom: 1.5rem;
+            }
+            
+            .card-header {
+                background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+                color: white;
+                border-bottom: none;
+                font-weight: 700;
+                padding: 1rem 1.35rem;
+                border-radius: 15px 15px 0 0 !important;
+            }
+            
+            .btn-primary {
+                background-color: var(--primary);
+                border-color: var(--primary);
+                padding: 0.75rem 1.5rem;
+                font-weight: 600;
+            }
+            
+            .btn-primary:hover {
+                background-color: #3a5fc8;
+                border-color: #3a5fc8;
+            }
+            
+            .form-control:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+            }
+            
+            .form-label {
+                font-weight: 600;
+                color: var(--dark);
+                margin-bottom: 0.5rem;
+            }
+            
+            footer {
+                background-color: white;
+                padding: 1.5rem 0;
+                margin-top: auto;
+                border-top: 1px solid #e3e6f0;
+            }
+            
+            .notification {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background-color: var(--success);
+                color: white;
+                border-radius: 5px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                display: none;
+                z-index: 1000;
+                animation: fadeIn 0.5s, fadeOut 0.5s 2.5s forwards;
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            
+            .required-field::after {
+                content: "*";
+                color: var(--danger);
+                margin-left: 3px;
+            }
+            
+            .step-progress {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 2rem;
+                position: relative;
+            }
+            
+            .step-progress::before {
+                content: "";
+                position: absolute;
+                top: 15px;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background-color: #e3e6f0;
+                z-index: 1;
+            }
+            
+            .step-progress .step {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+                width: 100%;
+            }
+            
+            .step-progress .step-icon {
+                width: 34px;
+                height: 34px;
+                background-color: #e3e6f0;
+                color: var(--dark);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 0.5rem;
+                font-weight: 600;
+            }
+            
+            .step-progress .step.active .step-icon {
+                background-color: var(--primary);
+                color: white;
+            }
+            
+            .step-progress .step.completed .step-icon {
+                background-color: var(--success);
+                color: white;
+            }
+            
+            .step-title {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: var(--dark);
+            }
+            
+            .step-progress .step.active .step-title {
+                color: var(--primary);
+            }
+            
+            .form-section {
+                display: none;
+            }
+            
+            .form-section.active {
+                display: block;
+                animation: fadeIn 0.5s;
+            }
+            
+            .course-option {
+                border: 2px solid #e3e6f0;
+                border-radius: 10px;
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+            
+            .course-option:hover {
+                border-color: var(--primary);
+                transform: translateY(-3px);
+            }
+            
+            .course-option.selected {
+                border-color: var(--primary);
+                background-color: rgba(78, 115, 223, 0.05);
+            }
+            
+            .course-name {
+                font-weight: 700;
+                color: var(--dark);
+                margin-bottom: 0.5rem;
+            }
+            
+            .course-details {
+                color: #858796;
+                font-size: 0.9rem;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">LEARNIT</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="register.html">Register</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Registration Header -->
+        <section class="registration-header">
+            <div class="container text-center">
+                <h1 class="display-4 mb-3">Course Registration</h1>
+                <p class="lead">Join thousands of students advancing their careers with LEARNIT</p>
+            </div>
+        </section>
+
+        <!-- Registration Progress -->
+        <section class="container mb-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="step-progress">
+                        <div class="step active">
+                            <div class="step-icon">1</div>
+                            <div class="step-title">Personal Info</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon">2</div>
+                            <div class="step-title">Select Course</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon">3</div>
+                            <div class="step-title">Confirmation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section class="container mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card">
+                        <div class="card-header text-center">
+                            <h5 class="mb-0">Enroll in a Course</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="registrationForm">
+                                <!-- Personal Information Section -->
+                                <div class="form-section active" id="personalInfo">
+                                    <h4 class="mb-4">Personal Information</h4>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="name" class="form-label required-field">Full Name</label>
+                                            <input type="text" class="form-control" id="name" required>
+                                            <div class="invalid-feedback">Please provide your full name.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="email" class="form-label required-field">Email Address</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                            <div class="invalid-feedback">Please provide a valid email address.</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="phone" class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="education" class="form-label">Education Level</label>
+                                            <select class="form-select" id="education">
+                                                <option selected disabled>Select your education</option>
+                                                <option>High School</option>
+                                                <option>Associate Degree</option>
+                                                <option>Bachelor's Degree</option>
+                                                <option>Master's Degree</option>
+                                                <option>Doctorate</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <div></div> <!-- Empty div for spacing -->
+                                        <button type="button" class="btn btn-primary" onclick="showSection('courseSelection')">
+                                            Next <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Course Selection Section -->
+                                <div class="form-section" id="courseSelection">
+                                    <h4 class="mb-4">Select Your Course</h4>
+                                    <p class="text-muted mb-4">Choose from our available courses below</p>
+                                    
+                                    <div id="courseOptions">
+                                        <!-- Course options will be populated by JavaScript -->
+                                        <div class="text-center py-4">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="visually-hidden">Loading courses...</span>
+                                            </div>
+                                            <p class="mt-2">Loading available courses...</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-primary" onclick="showSection('personalInfo')">
+                                            <i class="fas fa-arrow-left me-2"></i> Back
+                                        </button>
+                                        <button type="button" class="btn btn-primary" onclick="showSection('confirmation')">
+                                            Next <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Confirmation Section -->
+                                <div class="form-section" id="confirmation">
+                                    <h4 class="mb-4">Confirm Your Enrollment</h4>
+                                    
+                                    <div class="card bg-light mb-4">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Registration Summary</h5>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <p><strong>Name:</strong> <span id="summaryName"></span></p>
+                                                    <p><strong>Email:</strong> <span id="summaryEmail"></span></p>
+                                                    <p><strong>Phone:</strong> <span id="summaryPhone"></span></p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p><strong>Selected Course:</strong> <span id="summaryCourse"></span></p>
+                                                    <p><strong>Duration:</strong> <span id="summaryDuration"></span> weeks</p>
+                                                    <p><strong>Instructor:</strong> <span id="summaryInstructor"></span></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="termsAgreement" required>
+                                        <label class="form-check-label" for="termsAgreement">
+                                            I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>
+                                        </label>
+                                        <div class="invalid-feedback">You must agree before submitting.</div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between">
+                                        <button type="button" class="btn btn-outline-primary" onclick="showSection('courseSelection')">
+                                            <i class="fas fa-arrow-left me-2"></i> Back
+                                        </button>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fas fa-check me-2"></i> Confirm Enrollment
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center">
+            <div class="container">
+                <p class="mb-0">&copy; 2023 LEARNIT. All rights reserved.</p>
+                <p class="text-muted">Designed for professional growth and development</p>
+            </div>
+        </footer>
+
+        <!-- Notification -->
+        <div class="notification" id="notification">
+            <span id="notificationText"></span>
+        </div>
+
+        <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // Function to show notification
+            function showNotification(message, isSuccess = true) {
+                const notification = document.getElementById('notification');
+                const notificationText = document.getElementById('notificationText');
+                
+                notificationText.textContent = message;
+                notification.style.backgroundColor = isSuccess ? '#1cc88a' : '#e74a3b';
+                notification.style.display = 'block';
+                
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            }
+
+            // Function to show/hide form sections
+            function showSection(sectionId) {
+                // Hide all sections
+                document.querySelectorAll('.form-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show the requested section
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Update progress steps
+                updateProgressSteps(sectionId);
+                
+                // If we're on the confirmation section, populate the summary
+                if (sectionId === 'confirmation') {
+                    populateSummary();
+                }
+            }
+            
+            // Function to update progress steps
+            function updateProgressSteps(currentSection) {
+                const steps = document.querySelectorAll('.step');
+                
+                if (currentSection === 'personalInfo') {
+                    steps[0].classList.add('active');
+                    steps[1].classList.remove('active');
+                    steps[2].classList.remove('active');
+                } else if (currentSection === 'courseSelection') {
+                    steps[0].classList.remove('active');
+                    steps[0].classList.add('completed');
+                    steps[1].classList.add('active');
+                    steps[2].classList.remove('active');
+                } else if (currentSection === 'confirmation') {
+                    steps[0].classList.remove('active');
+                    steps[0].classList.add('completed');
+                    steps[1].classList.remove('active');
+                    steps[1].classList.add('completed');
+                    steps[2].classList.add('active');
+                }
+            }
+            
+            // Function to populate course options
+            function loadCourseOptions() {
+                fetch("http://localhost:8080/course")
+                .then((res) => res.json())
+                .then((courses) => {
+                    const courseOptionsContainer = document.getElementById("courseOptions");
+                    courseOptionsContainer.innerHTML = ''; // Clear loading indicator
+                    
+                    courses.forEach(course => {
+                        const courseOption = document.createElement('div');
+                        courseOption.className = 'course-option';
+                        courseOption.innerHTML = `
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="courseSelect" 
+                                    id="course${course.courseID}" value="${course.courseName}" 
+                                    data-duration="${course.durationInWeeks}" data-trainer="${course.trainer}">
+                                <label class="form-check-label w-100" for="course${course.courseID}">
+                                    <div class="course-name">${course.courseName}</div>
+                                    <div class="course-details">
+                                        <span class="me-3"><i class="fas fa-user-tie me-1"></i> ${course.trainer}</span>
+                                        <span><i class="fas fa-clock me-1"></i> ${course.durationInWeeks} weeks</span>
+                                    </div>
+                                </label>
+                            </div>
+                        `;
+                        
+                        courseOptionsContainer.appendChild(courseOption);
+                        
+                        // Add click event to select the course when clicking anywhere on the card
+                        courseOption.addEventListener('click', function() {
+                            const radioInput = this.querySelector('input[type="radio"]');
+                            radioInput.checked = true;
+                            
+                            // Add selected styling
+                            document.querySelectorAll('.course-option').forEach(opt => {
+                                opt.classList.remove('selected');
+                            });
+                            this.classList.add('selected');
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching courses:', error);
+                    document.getElementById("courseOptions").innerHTML = `
+                        <div class="alert alert-danger" role="alert">
+                            Failed to load courses. Please try again later.
+                        </div>
+                    `;
+                });
+            }
+            
+            function populateSummary() {
+                document.getElementById('summaryName').textContent = document.getElementById('name').value;
+                document.getElementById('summaryEmail').textContent = document.getElementById('email').value;
+                document.getElementById('summaryPhone').textContent = document.getElementById('phone').value || 'Not provided';
+                
+                const selectedCourse = document.querySelector('input[name="courseSelect"]:checked');
+                if (selectedCourse) {
+                    document.getElementById('summaryCourse').textContent = selectedCourse.value;
+                    document.getElementById('summaryDuration').textContent = selectedCourse.dataset.duration;
+                    document.getElementById('summaryInstructor').textContent = selectedCourse.dataset.trainer;
+                } else {
+                    document.getElementById('summaryCourse').textContent = 'No course selected';
+                    document.getElementById('summaryDuration').textContent = 'N/A';
+                    document.getElementById('summaryInstructor').textContent = 'N/A';
+                }
+            }
+            
+            // Function to handle form submission
+            function handleRegistration(event) {
+                event.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const selectedCourse = document.querySelector('input[name="courseSelect"]:checked');
+                
+                if (!name || !email) {
+                    showNotification('Please fill in all required fields', false);
+                    showSection('personalInfo');
+                    return;
+                }
+                
+                if (!selectedCourse) {
+                    showNotification('Please select a course', false);
+                    showSection('courseSelection');
+                    return;
+                }
+                
+                const courseName = selectedCourse.value;
+                
+                // Submit the registration
+                const formData = new URLSearchParams();
+                formData.append('name', name);
+                formData.append('emailID', email);
+                formData.append('courseName', courseName);
+                
+                fetch('http://localhost:8080/course/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    showNotification(data, true);
+                    
+                    // Reset form and return to first step
+                    document.getElementById('registrationForm').reset();
+                    showSection('personalInfo');
+                    
+                    // Remove selected styling from courses
+                    document.querySelectorAll('.course-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showNotification('Registration failed. Please try again.', false);
+                });
+            }
+            
+            // Load courses and set up form submission when page loads
+            document.addEventListener('DOMContentLoaded', function() {
+                loadCourseOptions();
+                document.getElementById('registrationForm').addEventListener('submit', handleRegistration);
+            });
+        </script>
+    </body>
+    </html>
